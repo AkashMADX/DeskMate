@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  rag-service:
+    build:
+      context: ./rag-service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+    environment:
+      - LOG_LEVEL=info
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/rag/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  orchestrator:
+    build:
+      context: ./orchestrator
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - RAG_SERVICE_URL=http://rag-service:8000
+      - LLM_MODEL=${LLM_MODEL:-llama-3.3-70b-versatile}
+      - PORT=4000
+      - LOG_LEVEL=info
+    depends_on:
+      rag-service:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_ORCHESTRATOR_URL=http://localhost:4000
+    depends_on:
+      - orchestrator

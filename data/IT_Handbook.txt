@@ -1,0 +1,124 @@
+IT KNOWLEDGE BASE — BLACK BOX NETWORK SERVICES
+Version 2.1 | Last Updated: January 2026
+
+=============================================================
+SECTION 1: VPN SETUP AND TROUBLESHOOTING
+=============================================================
+
+1.1 VPN Client Installation
+All employees must use the Cisco AnyConnect VPN client, available for download from the internal IT Portal at https://itportal.blackbox.internal/downloads. Windows users should run the installer as Administrator. macOS users must approve the system extension in System Preferences > Security & Privacy after installation. Linux users may use the openconnect package as an alternative, configured with the gateway address vpn.blackbox.internal.
+
+1.2 VPN Connection Procedure
+To connect to the corporate VPN: (1) Open Cisco AnyConnect, (2) Enter the gateway address vpn.blackbox.internal, (3) Enter your Active Directory username and password, (4) Complete the Duo Security multi-factor authentication prompt. Sessions automatically expire after 8 hours of inactivity. If you receive an "Authentication Failed" error, verify your Duo mobile app is synchronized and your AD password has not expired.
+
+1.3 VPN Disconnections on Wi-Fi Networks
+If your VPN disconnects when switching between Wi-Fi networks or between Wi-Fi and wired connections, this is a known issue caused by IP address reassignment. Resolution steps: (1) Disable the "Allow the computer to turn off this device to save power" setting on your network adapter (Windows: Device Manager > Network Adapters > Properties > Power Management), (2) Enable the "Auto Reconnect" feature in AnyConnect preferences, (3) If using a public or hotel Wi-Fi, note that networks that use captive portals (login pages) will interrupt VPN. Connect to the captive portal first, then launch AnyConnect. For persistent disconnections, submit an L2 ticket with your network adapter model and Windows/macOS version.
+
+1.4 VPN Split Tunneling Policy
+Black Box uses full-tunnel VPN. All internet traffic is routed through corporate infrastructure when VPN is active. This is a security requirement and cannot be modified by end users. If you experience slow internet speeds, this is expected — contact the helpdesk only if speeds are below 5 Mbps, as that may indicate a routing issue.
+
+1.5 VPN Access for New Employees and Contractors
+New employees receive VPN access provisioned automatically within 24 hours of their Active Directory account creation. Contractors must submit a VPN Access Request form in ServiceNow, approved by both the project manager and IT Security. Contractor VPN access is scoped and time-limited (maximum 6 months per request).
+
+=============================================================
+SECTION 2: PASSWORD RESET POLICIES
+=============================================================
+
+2.1 Password Expiration Policy
+All corporate passwords must be reset every 90 days in compliance with NIST 800-63B and Black Box Information Security Policy v4.2. Passwords must be a minimum of 14 characters, include at least one uppercase letter, one lowercase letter, one number, and one special character. Passwords cannot be reused within the last 12 rotations. The system will begin prompting for a reset 14 days before expiration.
+
+2.2 Self-Service Password Reset
+Employees can reset their own passwords 24/7 using the Self-Service Password Reset (SSPR) portal at https://sspr.blackbox.internal. You must have previously registered at least two authentication methods (authenticator app, phone number, or backup email). SSPR is the fastest method — resets take effect within 2 minutes. Do not submit a helpdesk ticket for password resets unless SSPR fails.
+
+2.3 Password Reset via IT Helpdesk
+If SSPR fails, contact the IT Service Desk via phone at ext. 7777 or submit a Priority High ticket in ServiceNow. Identity verification is required: agents will verify your employee ID, manager name, and last 4 digits of your employee badge number. Passwords reset by the helpdesk expire immediately on first login, requiring the user to set a new one. Remote employees without phone access should use the backup email verification flow in SSPR.
+
+2.4 Account Lockout Policy
+Accounts are locked after 5 consecutive failed login attempts within a 15-minute window. Lockouts auto-release after 30 minutes. If you need immediate access, call the IT Service Desk at ext. 7777 with your employee ID. Repeated lockouts (more than 3 in a 7-day period) will trigger an IT Security review.
+
+=============================================================
+SECTION 3: SOFTWARE ACCESS REQUEST PROCESS
+=============================================================
+
+3.1 Standard Software Requests
+All software requests must be submitted through the Software Request Portal in ServiceNow at https://itportal.blackbox.internal/servicenow. Requests must include: software name and version, business justification, expected number of users, and manager approval. Standard processing time is 3–5 business days. Emergency requests (business-critical within 24 hours) must be escalated by a director-level approver.
+
+3.2 Software Cost Approval Tiers
+Software requests are subject to the following approval requirements based on annual licensing cost: Under $500/year — IT approval only, manager notification; $500–$5,000/year — IT approval + direct manager approval required; $5,001–$25,000/year — IT approval + manager + department VP approval; Over $25,000/year — IT approval + manager + VP + CFO sign-off required. All software exceeding $500/year requires manager approval through ServiceNow before IT will begin procurement.
+
+3.3 Approved Software Catalog
+Before submitting a request, check the Approved Software Catalog in ServiceNow. Catalog software can often be provisioned same-day. Commonly requested approved software includes: Microsoft 365 suite, Adobe Creative Cloud (requires role justification), Slack, Zoom, GitHub Enterprise, JetBrains IDEs, and Tableau. Installation of non-approved software on corporate devices is a violation of the Acceptable Use Policy.
+
+3.4 Software Removal and License Reclamation
+When an employee is offboarded, all software licenses are automatically reclaimed within 24 hours. Department managers must submit a Software Reassignment Request in ServiceNow within 5 days if a license needs to be transferred to another employee. Unclaimed licenses are returned to the pool after 30 days.
+
+=============================================================
+SECTION 4: HARDWARE REPLACEMENT POLICY
+=============================================================
+
+4.1 Laptop Refresh Cycle
+Laptops are refreshed on a 4-year cycle. Devices older than 4 years that are causing productivity impacts can be flagged for early replacement via a Hardware Refresh Request in ServiceNow, approved by the department manager. IT will evaluate the device's performance metrics and battery health before approving early replacement.
+
+4.2 Hardware Failure Replacement
+If a device fails completely (won't power on, severe screen damage, keyboard failure): submit a Priority High hardware ticket. For critical roles (executives, sales, on-call engineers), loaner devices are available at the IT kiosk, Building A, Room 103. Standard replacement processing time is 2–3 business days for in-stock devices, up to 10 business days for custom-order configurations. Data recovery from failed drives is handled by the IT Data Recovery team — include "data recovery required" in your ticket.
+
+4.3 Peripheral Requests
+Monitors, docking stations, keyboards, and mice are available through the Hardware Catalog in ServiceNow. Standard peripherals are approved automatically for office employees. Remote employees receive a one-time home office stipend of $500 for peripherals, managed through the HR portal. Requests exceeding the stipend require manager approval.
+
+=============================================================
+SECTION 5: ACCEPTABLE USE POLICY
+=============================================================
+
+5.1 Corporate Device Usage
+Corporate devices (laptops, phones, tablets) are provided for business use. Incidental personal use is permitted, but employees must not: install unauthorized software, disable security software (antivirus, EDR, MDM), share credentials with anyone including family members, use corporate devices for cryptocurrency mining, or access illegal content. All corporate devices are subject to monitoring in accordance with applicable law and the Employee Privacy Notice.
+
+5.2 Data Classification and Handling
+Black Box classifies data into four tiers: Public, Internal, Confidential, and Restricted. Confidential and Restricted data must never be stored on personal devices or unapproved cloud services. Do not email Restricted data to personal email accounts. Use the corporate OneDrive or SharePoint for all document storage. External sharing of Confidential data requires manager approval and must use the secure file sharing portal.
+
+5.3 Prohibited Activities
+The following are strictly prohibited on corporate networks and devices: peer-to-peer file sharing, torrenting, bypassing network security controls (VPN kill switches, web filters), accessing competitor systems, and social engineering attacks. Violations are subject to disciplinary action up to and including termination and legal action.
+
+=============================================================
+SECTION 6: ESCALATION MATRIX AND SLA TARGETS
+=============================================================
+
+6.1 Support Tier Definitions
+L1 (Service Desk): Handles password resets, basic connectivity, standard software questions, ticket routing, and documented procedures. Target response: 15 minutes. Target resolution: 4 hours.
+L2 (Desktop/Systems Support): Handles complex OS issues, application troubleshooting, hardware diagnosis, network configuration, VPN advanced issues. Target response: 1 hour. Target resolution: 8 hours.
+L3 (Engineering/Architecture): Handles infrastructure failures, security incidents, complex integrations, cloud platform issues. Target response: 2 hours. Target resolution: 24–72 hours depending on severity.
+
+6.2 Priority Definitions
+Critical (P1): Complete service outage affecting multiple users or business-critical system down. 15-minute response, immediate L2/L3 engagement.
+High (P2): Single user completely blocked from working, or degraded service affecting a team. 1-hour response, L1 triages and escalates if unresolved in 2 hours.
+Medium (P3): Issue impacting productivity but workaround available. 4-hour response, standard queue.
+Low (P4): General questions, non-urgent requests, cosmetic issues. 8-hour response, handled in order received.
+
+6.3 Escalation Triggers
+L1 must escalate to L2 if: the issue is not resolved within the L1 SLA window, the issue requires system admin privileges, the issue affects more than one user with the same root cause, or the user is an executive or VIP.
+L2 must escalate to L3 if: the issue involves infrastructure or cloud platform components, a security incident is suspected, or resolution requires code deployment or schema changes.
+
+=============================================================
+SECTION 7: REMOTE WORK IT GUIDELINES
+=============================================================
+
+7.1 Approved Remote Work Equipment
+Remote employees must use company-issued devices for all work. Use of personal devices (BYOD) is permitted only for Outlook mobile and Teams mobile with MDM enrollment via the Company Portal app. Remote employees must have a reliable internet connection of at least 25 Mbps download / 10 Mbps upload for video conferencing and VPN usage.
+
+7.2 Home Network Security Requirements
+Remote employees must: use WPA3 or WPA2 encryption on their home Wi-Fi (no open networks), keep their home router firmware updated, use the corporate VPN at all times when accessing internal resources, and not connect corporate devices to guest Wi-Fi networks. If your home ISP undergoes maintenance affecting your connection, report it proactively to your manager and use a mobile hotspot if available as a temporary workaround.
+
+7.3 Remote Collaboration Tools
+Approved collaboration tools for remote employees: Microsoft Teams (primary), Zoom (licensed for all employees, use for external calls), SharePoint/OneDrive (document storage and sharing), GitHub Enterprise (code collaboration), and Miro (whiteboarding). Screen sharing during video calls that involves Confidential or Restricted data must use the "Share Specific Window" feature rather than sharing the entire desktop, to minimize accidental data exposure.
+
+7.4 IT Support for Remote Employees
+Remote employees have access to all IT services. For issues requiring physical device access, coordinate with IT to ship the device for repair or arrange local on-site support through Black Box's field services network. Remote employees in offices without an IT kiosk should call ext. 7777 for priority routing to a senior L1 agent trained in remote support scenarios.
+
+=============================================================
+SECTION 8: MULTIFACTOR AUTHENTICATION (MFA)
+=============================================================
+
+8.1 MFA Requirements
+Multi-factor authentication is mandatory for all employees accessing corporate systems, including email, VPN, ServiceNow, and cloud applications. Black Box uses Duo Security as the MFA platform. All employees must enroll a minimum of two authentication methods: the Duo Mobile app (primary) and a backup phone number or hardware token. MFA enrollment is required within the first day of employment.
+
+8.2 MFA Troubleshooting
+If your Duo Mobile app stops receiving push notifications: (1) Check your phone's notification settings for the Duo app, (2) Ensure your phone has internet connectivity, (3) Use the passcode option in Duo Mobile as a fallback, (4) If all else fails, call ext. 7777 — agents can issue a temporary bypass code valid for one login. Do not share bypass codes. Hardware tokens (YubiKey) are available for employees who cannot use smartphones — submit a request through ServiceNow.
